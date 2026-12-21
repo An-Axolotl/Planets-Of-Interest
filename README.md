@@ -21,7 +21,7 @@ Gaia's fourth data release measures the tiny orbital wobble of thousands of near
 
 - **Planet catalogue:** 9,581 Gaia DR4 companions, cross-checked against 20+ archives.
 - **Habitable zone:** a conservative zone with a ±20% margin. 304 candidates survive.
-- **Verification:** archival radial velocities, Gaia's own velocities, accelerations, dark-companion tests and microlensing.
+- **Verification:** archival radial velocities, Gaia's velocities, accelerations, dark-companion tests and microlensing.
 - **Probabilities:** P(planet / brown dwarf / star / false signal) for every object.
 - **Ranked list:** the most likely new planets to the least likely, each with a circled finder image.
 - **Roman image:** 2.1 M sources classified, with extinction and young-star maps and 16 labelled regions.
