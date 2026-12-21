@@ -1,0 +1,110 @@
+{
+ "jitter_threshold_mas": 0.0668643145,
+ "dr3dr4_pm_systematics_by_G": [
+  [
+   -0.0156,
+   -0.0105,
+   0.0386,
+   0.0583
+  ],
+  [
+   -0.0114,
+   -0.0005,
+   0.0378,
+   0.0745
+  ],
+  [
+   -0.0018,
+   -0.001,
+   0.0322,
+   0.0455
+  ]
+ ],
+ "n_live": 304,
+ "lens_hosts": 1,
+ "lens_hosts_all": 1,
+ "pma_tested": 24,
+ "dpm_tested": 101,
+ "live_with_signs_for": 197,
+ "live_with_extra_companion": 40,
+ "live_with_against": 1,
+ "dark_verdict_live": {
+  "dark (luminous twin excluded)": 192,
+  "untested": 82,
+  "luminous companion possible": 14,
+  "dark per Gaia only": 14,
+  "": 2
+ },
+ "strong": [
+  {
+   "gaia_candidate_id": "Gaia-ASOI-08212",
+   "signs_for": "Gaia DR3 vs DR4 proper motion: measured 0.23 mas/yr matches the 0.26 predicted by the Gaia orbit (the planet's pull is seen) | no luminous companion: no double lines in Gaia RVS though a twin would separate them by up to 24 km/s; Gaia p_dark=0.01",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-03055",
+   "signs_for": "no luminous companion: a twin would swing the RVs by K~12 km/s but Gaia sees 0.5 km/s rms; no double lines in Gaia RVS though a twin would separate them by up to 24 km/s; Gaia p_dark=0.92",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-00996",
+   "signs_for": "no luminous companion: no double lines in Gaia RVS though a twin would separate them by up to 28 km/s; Gaia p_dark=0.69",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-00529",
+   "signs_for": "no luminous companion: no double lines in Gaia RVS though a twin would separate them by up to 34 km/s; Gaia p_dark=0.96",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-04457",
+   "signs_for": "no luminous companion: no double lines in Gaia RVS though a twin would separate them by up to 27 km/s; Gaia p_dark=0.93",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-06896",
+   "signs_for": "no luminous companion: a twin would swing the RVs by K~14 km/s but Gaia sees 1.4 km/s rms; no double lines in Gaia RVS though a twin would separate them by up to 27 km/s; Gaia p_dark=0.92",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-06889",
+   "signs_for": "no luminous companion: a twin would swing the RVs by K~17 km/s but Gaia sees 3.2 km/s rms; no double lines in Gaia RVS though a twin would separate them by up to 34 km/s; Gaia p_dark=1.00",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-00431",
+   "signs_for": "no luminous companion: no double lines in Gaia RVS though a twin would separate them by up to 30 km/s; Gaia p_dark=0.60",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-04140",
+   "signs_for": "no luminous companion: a twin would swing the RVs by K~17 km/s but Gaia sees 3.5 km/s rms",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "dark (luminous twin excluded)"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-04955",
+   "signs_for": "",
+   "signs_extra_companion": "",
+   "signs_against": "",
+   "dark_verdict": "untested"
+  }
+ ]
+}

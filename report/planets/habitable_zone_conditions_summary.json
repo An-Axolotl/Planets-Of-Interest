@@ -1,0 +1,29 @@
+{
+ "n_candidates": 682,
+ "with_xray": 34,
+ "activity": {
+  "unknown": 624,
+  "not in X-ray surveys (quiet)": 24,
+  "X-ray quiet": 15,
+  "active": 14,
+  "very active (young)": 5
+ },
+ "with_wise": 139,
+ "ir_excess": {
+  "": 638,
+  "warm dust (WISE excess)": 29,
+  "possible WISE excess": 15
+ },
+ "with_galex_fuv": 49,
+ "with_atmosphere_spectra_in_system": 0,
+ "with_jwst_hst_spectra_at_host": 0,
+ "hwo_target_stars": 0,
+ "pandora": 0,
+ "roman_cgi_reach": 0,
+ "hwo_imaging_reach": 6,
+ "transit_prob_gt_1pct": 13,
+ "rv_K_gt_20": 681,
+ "moon_could_hold_atmosphere": 659,
+ "known_hz_planets": 286,
+ "known_hz_with_spectra": 10
+}

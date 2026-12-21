@@ -1,0 +1,220 @@
+{
+ "validation": {
+  "known_median_P_planet": 0.9999830412232774,
+  "known_min_P_planet": 0.0,
+  "weakened_median_P_planet": 0.002390215263024208,
+  "ruled_out_median_P_planet": 0.0,
+  "ruled_out_notplanetmass_median_P_planet": 0.0
+ },
+ "n_ranked": 293,
+ "classes": {
+  "unlikely": 202,
+  "possible": 47,
+  "probable": 34,
+  "likely": 10
+ },
+ "expected_real_planets_in_list": 77.68050304707984,
+ "expected_real_hz_planets": 53.516152063787544,
+ "top20": [
+  {
+   "rank": 1,
+   "gaia_candidate_id": "Gaia-ASOI-03055",
+   "score": 0.846,
+   "P_planet": 0.89,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.0,
+   "P_spurious": 0.11,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 2,
+   "gaia_candidate_id": "Gaia-ASOI-04457",
+   "score": 0.841,
+   "P_planet": 0.886,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.005,
+   "P_spurious": 0.109,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 3,
+   "gaia_candidate_id": "Gaia-ASOI-00431",
+   "score": 0.841,
+   "P_planet": 0.886,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.005,
+   "P_spurious": 0.109,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 4,
+   "gaia_candidate_id": "Gaia-ASOI-00529",
+   "score": 0.752,
+   "P_planet": 0.94,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.005,
+   "P_spurious": 0.055,
+   "P_hz_orbit": 0.8
+  },
+  {
+   "rank": 5,
+   "gaia_candidate_id": "Gaia-ASOI-06896",
+   "score": 0.743,
+   "P_planet": 0.783,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.0,
+   "P_spurious": 0.217,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 6,
+   "gaia_candidate_id": "Gaia-ASOI-00996",
+   "score": 0.74,
+   "P_planet": 0.779,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.004,
+   "P_spurious": 0.216,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 7,
+   "gaia_candidate_id": "Gaia-ASOI-06889",
+   "score": 0.74,
+   "P_planet": 0.779,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.004,
+   "P_spurious": 0.216,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 8,
+   "gaia_candidate_id": "Gaia-ASOI-04140",
+   "score": 0.74,
+   "P_planet": 0.779,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.004,
+   "P_spurious": 0.216,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 9,
+   "gaia_candidate_id": "Gaia-ASOI-04955",
+   "score": 0.684,
+   "P_planet": 0.72,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.08,
+   "P_spurious": 0.2,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 10,
+   "gaia_candidate_id": "Gaia-ASOI-06895",
+   "score": 0.637,
+   "P_planet": 0.671,
+   "P_brown_dwarf": 0.08,
+   "P_stellar_or_blend": 0.001,
+   "P_spurious": 0.248,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 11,
+   "gaia_candidate_id": "Gaia-ASOI-00088",
+   "score": 0.59,
+   "P_planet": 0.983,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.0,
+   "P_spurious": 0.017,
+   "P_hz_orbit": 0.6
+  },
+  {
+   "rank": 12,
+   "gaia_candidate_id": "Gaia-ASOI-02364",
+   "score": 0.576,
+   "P_planet": 0.606,
+   "P_brown_dwarf": 0.109,
+   "P_stellar_or_blend": 0.064,
+   "P_spurious": 0.221,
+   "P_hz_orbit": 0.95
+  },
+  {
+   "rank": 13,
+   "gaia_candidate_id": "Gaia-ASOI-07810",
+   "score": 0.573,
+   "P_planet": 0.955,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.005,
+   "P_spurious": 0.04,
+   "P_hz_orbit": 0.6
+  },
+  {
+   "rank": 14,
+   "gaia_candidate_id": "Gaia-ASOI-00124",
+   "score": 0.567,
+   "P_planet": 0.945,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.0,
+   "P_spurious": 0.055,
+   "P_hz_orbit": 0.6
+  },
+  {
+   "rank": 15,
+   "gaia_candidate_id": "Gaia-ASOI-00160",
+   "score": 0.567,
+   "P_planet": 0.945,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.0,
+   "P_spurious": 0.055,
+   "P_hz_orbit": 0.6
+  },
+  {
+   "rank": 16,
+   "gaia_candidate_id": "Gaia-ASOI-00438",
+   "score": 0.564,
+   "P_planet": 0.94,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.005,
+   "P_spurious": 0.055,
+   "P_hz_orbit": 0.6
+  },
+  {
+   "rank": 17,
+   "gaia_candidate_id": "Gaia-ASOI-00495",
+   "score": 0.564,
+   "P_planet": 0.94,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.005,
+   "P_spurious": 0.055,
+   "P_hz_orbit": 0.6
+  },
+  {
+   "rank": 18,
+   "gaia_candidate_id": "Gaia-ASOI-00227",
+   "score": 0.558,
+   "P_planet": 0.929,
+   "P_brown_dwarf": 0.026,
+   "P_stellar_or_blend": 0.002,
+   "P_spurious": 0.043,
+   "P_hz_orbit": 0.6
+  },
+  {
+   "rank": 19,
+   "gaia_candidate_id": "Gaia-ASOI-00584",
+   "score": 0.554,
+   "P_planet": 0.923,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.0,
+   "P_spurious": 0.077,
+   "P_hz_orbit": 0.6
+  },
+  {
+   "rank": 20,
+   "gaia_candidate_id": "Gaia-ASOI-00369",
+   "score": 0.534,
+   "P_planet": 0.89,
+   "P_brown_dwarf": 0.0,
+   "P_stellar_or_blend": 0.0,
+   "P_spurious": 0.11,
+   "P_hz_orbit": 0.6
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+[
+ {
+  "group": 1,
+  "name": "Lower Cen-Crux (Sco-Cen)",
+  "n_hosts": 5,
+  "l": 307.4404858565997,
+  "b": 2.4086391958284357,
+  "dist_pc": 113.70884734937125,
+  "size_pc": 6.498052184676978,
+  "vel_spread_kms": 1.4069489741022834,
+  "n_two_companion": 0,
+  "n_outer_trend": 0,
+  "n_planet_or_probable": 0,
+  "n_brown_dwarf": 0,
+  "n_new": 5,
+  "members": [
+   {
+    "source_id": 5870079108003904512,
+    "dist_pc": 110.58105784252884,
+    "phot_g_mean_mag": 15.383321,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 6.16567855872,
+    "m2_MJ_hi": 256.0222948452,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 5869560447765559936,
+    "dist_pc": 113.19778345465069,
+    "phot_g_mean_mag": 14.415979,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 9.762577198199999,
+    "m2_MJ_hi": 347.0782210965,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 5863352192753981056,
+    "dist_pc": 113.70884734937125,
+    "phot_g_mean_mag": 15.373898,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 6.1452606861209995,
+    "m2_MJ_hi": 211.83566653679998,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 5863354937206512896,
+    "dist_pc": 114.8932602180043,
+    "phot_g_mean_mag": 16.019037,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 14.954647341629999,
+    "m2_MJ_hi": 262.1358924138,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 5870990603150495360,
+    "dist_pc": 116.84046829300615,
+    "phot_g_mean_mag": 16.246634,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 14.27983941258,
+    "m2_MJ_hi": 232.75306241459998,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   }
+  ]
+ },
+ {
+  "group": 0,
+  "name": "Hyades",
+  "n_hosts": 4,
+  "l": 179.0507443480808,
+  "b": -20.613460996962274,
+  "dist_pc": 45.77295196622947,
+  "size_pc": 4.5359488908243515,
+  "vel_spread_kms": 3.6542474801977924,
+  "n_two_companion": 0,
+  "n_outer_trend": 0,
+  "n_planet_or_probable": 2,
+  "n_brown_dwarf": 0,
+  "n_new": 3,
+  "members": [
+   {
+    "source_id": 3410453489023420416,
+    "dist_pc": 47.896268758989585,
+    "phot_g_mean_mag": 10.292667,
+    "mass_class": "planet",
+    "m2_MJ_lo": 1.7731453711469998,
+    "m2_MJ_hi": 2.4110413331909997,
+    "nea_host": NaN,
+    "interest_score": 10,
+    "reasons": "planetary-mass companion ~2.1 M_Jup (1.8-2.4 M_Jup); new: no previously known system; Gaia gold sample (most reliable orbits); nearby (48 pc)"
+   },
+   {
+    "source_id": 149005270337201792,
+    "dist_pc": 45.588100122500435,
+    "phot_g_mean_mag": 7.914261,
+    "mass_class": "probable planet",
+    "m2_MJ_lo": 3.5847960632699998,
+    "m2_MJ_hi": 932.4997781069999,
+    "nea_host": "HD 26736",
+    "interest_score": 6,
+    "reasons": "probable planet (Gaia P_exo=0.95) (3.6-932.5 M_Jup); NASA Exoplanet Archive host HD 26736 (1 confirmed planet); Gaia astrometric orbit of known system ; nearby (46 pc)"
+   },
+   {
+    "source_id": 3312628358950130176,
+    "dist_pc": 45.9578038099585,
+    "phot_g_mean_mag": 5.43533,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": NaN,
+    "m2_MJ_hi": NaN,
+    "nea_host": NaN,
+    "interest_score": 6,
+    "reasons": "new: no previously known system; nearby (46 pc); young host (0.41 Gyr): self-luminous giant planets"
+   },
+   {
+    "source_id": 3306421753248761984,
+    "dist_pc": 45.56796683137308,
+    "phot_g_mean_mag": 18.346416,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 18.056136509699996,
+    "m2_MJ_hi": 108.5550907434,
+    "nea_host": NaN,
+    "interest_score": 4,
+    "reasons": "new: no previously known system; nearby (46 pc)"
+   }
+  ]
+ },
+ {
+  "group": 2,
+  "name": "Lower Cen-Crux (Sco-Cen)",
+  "n_hosts": 4,
+  "l": 297.90516724381314,
+  "b": 10.571724586525388,
+  "dist_pc": 121.60117103785883,
+  "size_pc": 5.373920663004862,
+  "vel_spread_kms": 1.1061737023665925,
+  "n_two_companion": 0,
+  "n_outer_trend": 0,
+  "n_planet_or_probable": 0,
+  "n_brown_dwarf": 0,
+  "n_new": 4,
+  "members": [
+   {
+    "source_id": 6126143408875807744,
+    "dist_pc": 119.60480021292261,
+    "phot_g_mean_mag": 15.480511,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 3.6271805359559997,
+    "m2_MJ_hi": 251.8107491742,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 6125498029904541440,
+    "dist_pc": 120.23313272821048,
+    "phot_g_mean_mag": 15.246271,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 14.796552267509998,
+    "m2_MJ_hi": 318.33546684299995,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 6127509139748191104,
+    "dist_pc": 122.96920934750719,
+    "phot_g_mean_mag": 14.520927,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 8.445638191109998,
+    "m2_MJ_hi": 359.3965233966,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 6077506855610363648,
+    "dist_pc": 127.35791809107394,
+    "phot_g_mean_mag": 15.637669,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 9.71925598842,
+    "m2_MJ_hi": 281.916905307,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   }
+  ]
+ },
+ {
+  "group": 3,
+  "name": "Lower Cen-Crux (Sco-Cen)",
+  "n_hosts": 3,
+  "l": 305.5225698538467,
+  "b": 18.477907429747063,
+  "dist_pc": 124.80829024425032,
+  "size_pc": 4.604522006424349,
+  "vel_spread_kms": 0.7120114583418949,
+  "n_two_companion": 0,
+  "n_outer_trend": 0,
+  "n_planet_or_probable": 0,
+  "n_brown_dwarf": 0,
+  "n_new": 3,
+  "members": [
+   {
+    "source_id": 6134976988358642688,
+    "dist_pc": 121.08715229571908,
+    "phot_g_mean_mag": 16.700298,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 10.03441847049,
+    "m2_MJ_hi": 202.90557226619998,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 6086395513764172416,
+    "dist_pc": 124.80829024425032,
+    "phot_g_mean_mag": 13.135235,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 10.28702845272,
+    "m2_MJ_hi": 659.585479866,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 6136089316166154752,
+    "dist_pc": 124.84096171907427,
+    "phot_g_mean_mag": 14.334512,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 16.86155577375,
+    "m2_MJ_hi": 425.005120149,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   }
+  ]
+ },
+ {
+  "group": 4,
+  "name": "Lower Cen-Crux (Sco-Cen)",
+  "n_hosts": 3,
+  "l": 306.1410530623308,
+  "b": 2.342940293339937,
+  "dist_pc": 125.39284389892858,
+  "size_pc": 5.010782490428089,
+  "vel_spread_kms": 0.7415641822414059,
+  "n_two_companion": 0,
+  "n_outer_trend": 0,
+  "n_planet_or_probable": 0,
+  "n_brown_dwarf": 0,
+  "n_new": 3,
+  "members": [
+   {
+    "source_id": 6057051335166859392,
+    "dist_pc": 122.66800459367336,
+    "phot_g_mean_mag": 17.450615,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 7.128681061058999,
+    "m2_MJ_hi": 140.9119300698,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 5868524535964325376,
+    "dist_pc": 125.39284389892858,
+    "phot_g_mean_mag": 17.547094,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 9.70965815208,
+    "m2_MJ_hi": 150.00742516769998,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 5869553472737800320,
+    "dist_pc": 126.86731011847907,
+    "phot_g_mean_mag": 16.610739,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 11.28608758116,
+    "m2_MJ_hi": 212.51122347839998,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   }
+  ]
+ },
+ {
+  "group": 5,
+  "name": "IC 2602",
+  "n_hosts": 3,
+  "l": 290.2162137349387,
+  "b": -5.170649335398542,
+  "dist_pc": 153.96819127020214,
+  "size_pc": 5.0101459374531245,
+  "vel_spread_kms": 0.6128656456982502,
+  "n_two_companion": 0,
+  "n_outer_trend": 0,
+  "n_planet_or_probable": 0,
+  "n_brown_dwarf": 0,
+  "n_new": 3,
+  "members": [
+   {
+    "source_id": 5239803274441928960,
+    "dist_pc": 150.53625729349784,
+    "phot_g_mean_mag": 15.948972,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 9.99516602259,
+    "m2_MJ_hi": 355.094174358,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 5239649239739552000,
+    "dist_pc": 153.96819127020214,
+    "phot_g_mean_mag": 17.306778,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 6.152999399981999,
+    "m2_MJ_hi": 203.6960476368,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   },
+   {
+    "source_id": 5238914555480981632,
+    "dist_pc": 156.6056160450958,
+    "phot_g_mean_mag": 15.736228,
+    "mass_class": "uncertain",
+    "m2_MJ_lo": 13.96316947728,
+    "m2_MJ_hi": 368.34888900539994,
+    "nea_host": NaN,
+    "interest_score": 2,
+    "reasons": "new: no previously known system"
+   }
+  ]
+ }
+]

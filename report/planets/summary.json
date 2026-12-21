@@ -1,0 +1,42 @@
+{
+ "validation_vs_NASA_exoplanet_archive": {
+  "n_gaia_hosts_in_NEA": 611,
+  "frac_known_multi_if_outer_trend": 0.7857142857142857,
+  "n_outer": 14,
+  "frac_known_multi_if_no_trend": 0.19262981574539365,
+  "n_no_trend": 597,
+  "frac_known_multi_all_NEA_hosts": 0.22247283165880663
+ },
+ "n_hosts": 9581,
+ "by_method": {
+  "astrometry": 8142,
+  "transit": 1307,
+  "astrometry+RV": 81,
+  "RV": 49,
+  "astrometry+transit": 2
+ },
+ "n_multi": 23,
+ "n_planet_mass": 890,
+ "n_probable_planet": 1290,
+ "n_new": 8676,
+ "n_in_carina_field": 2,
+ "n_two_companion_all": 1088,
+ "n_regions": 6,
+ "two_companion_with_substellar": 177,
+ "two_companion_with_planetary": 14,
+ "two_companion_interpretation": {
+  "circumbinary planet candidate (planet orbiting an inner stellar pair) | Hill-stable, not strict": 1,
+  "circumbinary planet candidate (planet orbiting an inner stellar pair) | Hill-unstable: doubtful": 4,
+  "circumbinary planet candidate (planet orbiting an inner stellar pair) | strict sample, Hill-stable": 4,
+  "hierarchical triple star | Hill-stable, not strict": 219,
+  "hierarchical triple star | Hill-unstable: doubtful": 86,
+  "hierarchical triple star | strict sample, Hill-stable": 606,
+  "inner planet + outer stellar companion | Hill-unstable: doubtful": 5,
+  "stellar pair + brown-dwarf companion | Hill-stable, not strict": 38,
+  "stellar pair + brown-dwarf companion | Hill-unstable: doubtful": 26,
+  "stellar pair + brown-dwarf companion | strict sample, Hill-stable": 66,
+  "two substellar companions (brown dwarfs/planets) | Hill-stable, not strict": 10,
+  "two substellar companions (brown dwarfs/planets) | Hill-unstable: doubtful": 4,
+  "two substellar companions (brown dwarfs/planets) | strict sample, Hill-stable": 19
+ }
+}

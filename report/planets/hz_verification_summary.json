@@ -1,0 +1,99 @@
+{
+ "calibration": {
+  "n_confirmed_ref": 66,
+  "sig35_p95": 6.286337655,
+  "sig35_p99": 7.068094852,
+  "ampl35_over_err_p95": 5.2583816500000005,
+  "frac_confirmed_flagged": 0.045454545454545456,
+  "frac_gaia_only_flagged": 0.0875
+ },
+ "n_hosts": 730,
+ "n_live": 304,
+ "verdict_live": {
+  "no new test": 265,
+  "strengthened": 31,
+  "weakened": 8
+ },
+ "verdict_ruled_out": {
+  "no new test": 136,
+  "strengthened": 17,
+  "weakened": 8,
+  "mixed": 2
+ },
+ "n_rv_ephemeris_fits": 21,
+ "rv_fit_live": 9,
+ "mass_not_pinned_now_star_excluded": 15,
+ "mass_not_pinned_now_below_13": 0,
+ "strong": [
+  {
+   "gaia_candidate_id": "Gaia-ASOI-08212",
+   "verify_verdict": "strengthened",
+   "verify_for": "HIRES: 81 RVs fitted with the Gaia orbit give K=113+-1 m/s vs 115 predicted (signal recovered)",
+   "verify_against": "",
+   "verify_limits": ""
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-03055",
+   "verify_verdict": "strengthened",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": "Gaia DR4 epoch RVs flat to 0.49 km/s over 24 transits: true mass < 37 M_J (3 sigma, i=135 deg) -> not a star"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-00996",
+   "verify_verdict": "no new test",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": ""
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-00529",
+   "verify_verdict": "no new test",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": ""
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-04457",
+   "verify_verdict": "no new test",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": ""
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-06896",
+   "verify_verdict": "strengthened",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": "Gaia DR4 epoch RVs flat to 1.36 km/s over 65 transits: true mass < 53 M_J (3 sigma, i=120 deg) -> not a star"
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-06889",
+   "verify_verdict": "no new test",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": ""
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-00431",
+   "verify_verdict": "no new test",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": ""
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-04140",
+   "verify_verdict": "no new test",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": ""
+  },
+  {
+   "gaia_candidate_id": "Gaia-ASOI-04955",
+   "verify_verdict": "no new test",
+   "verify_for": "",
+   "verify_against": "",
+   "verify_limits": ""
+  }
+ ]
+}

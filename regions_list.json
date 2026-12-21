@@ -1,0 +1,196 @@
+[
+ {
+  "key": "ngc3324",
+  "name": "NGC 3324 - the ionizing cluster of Gum 31",
+  "ra": 159.33,
+  "dec": -58.632,
+  "size_arcsec": 240,
+  "status": "known (MWSC NGC 3324; Chandra, Preibisch+2014)",
+  "bar": 20,
+  "desc": "Cluster of hot stars carving the Gum 31 cavity. The classifier recovers it as one of only two groups dominated by X-ray-type (PMS, cyan) candidates with blue-ish, low-reddening colours (median candidate H-Ks ~0.3), consistent with a 1-2 Myr cluster that has cleared its natal dust. Roman resolves the low-mass members well below the Chandra limit; a Roman-depth mass function for this cluster has not been published."
+ },
+ {
+  "key": "gum31_west_rim",
+  "name": "Gum 31 western rim / Cosmic Cliffs pillars",
+  "ra": 159.245,
+  "dec": -58.585,
+  "size_arcsec": 330,
+  "status": "known (JWST ERO 2022; Herschel; ATLASGAL 4690-4692)",
+  "bar": 30,
+  "desc": "Ionization front where NGC 3324's radiation erodes the molecular cloud (the JWST 'Cosmic Cliffs' sit on this rim). Three young-star groups line the rim, each sitting on an ATLASGAL dust clump and Herschel protostars; IR-excess candidates (red) concentrate just behind the bright edge, the classic signature of star formation triggered/ uncovered by the advancing front. JWST covered only a strip; Roman extends the census along the whole rim."
+ },
+ {
+  "key": "g286_21",
+  "name": "G286.21+0.17 - deeply embedded protocluster",
+  "ra": 159.6296,
+  "dec": -58.3137,
+  "size_arcsec": 240,
+  "status": "known region (MSX6C G286.2086+00.1694, ATLASGAL 4695, WISE HII G286.191+00.173)",
+  "bar": 20,
+  "desc": "The largest group of IR-excess candidates in the field (55-75, almost no X-ray-type stars) inside bright red nebulosity with a dark globule. The candidates are the reddest of any group (median H-Ks ~1.3, reddening plus disk emission) - a very young, still-embedded cluster. Roman shows the near-IR stellar content of a clump previously characterised mainly at sub-mm/far-IR resolution."
+ },
+ {
+  "key": "g286_234",
+  "name": "Compact HII region G286.234+00.253",
+  "ra": 159.7458,
+  "dec": -58.2556,
+  "size_arcsec": 130,
+  "status": "known HII region (WISE catalogue); stellar content not catalogued",
+  "bar": 10,
+  "desc": "Compact orange HII region with a tight knot of ~30 IR-excess candidates and no X-ray-type stars. Looks like a small embedded cluster still inside its parent cloud; no published member list found."
+ },
+ {
+  "key": "g286_124",
+  "name": "Fan-shaped nebula G286.124-00.061 with embedded group",
+  "ra": 159.2758,
+  "dec": -58.4777,
+  "size_arcsec": 150,
+  "status": "known HII region (WISE); 2MASX J10370632-5828549 is this nebula, not a galaxy",
+  "bar": 10,
+  "desc": "Bright fan/cometary nebula on the northern edge of Gum 31 with ~20-30 IR-excess candidates packed at its apex. The 2MASS extended source here is the nebula itself. Candidate small embedded cluster illuminating a reflection/ionized fan."
+ },
+ {
+  "key": "clump4700",
+  "name": "ATLASGAL clump 4700 - embedded cluster in the Gum 31 east rim",
+  "ra": 159.507,
+  "dec": -58.776,
+  "size_arcsec": 220,
+  "status": "known clump (ATLASGAL, Herschel, WISE HII G286.376-00.257)",
+  "bar": 20,
+  "desc": "Mixed group: 24 X-ray-type and 53 IR-excess candidates around a bright nebular knot (2MASX J10380179-5846419 = nebula). The mixture of disk-bearing and disk-less young stars suggests an age spread or two generations at the eastern rim."
+ },
+ {
+  "key": "jet_knot",
+  "name": "Jet-like knotty outflow in the dust braid (candidate new HH flow)",
+  "ra": 159.5186,
+  "dec": -58.9241,
+  "size_arcsec": 100,
+  "status": "NO HH/jet entry found in NED; Herschel protostar 6\" away",
+  "bar": 5,
+  "marks": [
+   [
+    159.5186,
+    -58.9241,
+    "2MASX J10380445"
+   ]
+  ],
+  "desc": "A chain of red knots extending ~10-15\" from a compact red source embedded in the dark dust lane west of Gum 31 (its candidates have the reddest colours in the field, median H-Ks ~1.55). Red/green colour = emission in the F158-F213 bands (likely H2 2.12um / [FeII]), as expected for a shocked protostellar jet. This matches NASA's 'young stars in a braid of dust blasting jets' description; no Herbig-Haro designation found. Needs narrow-band or spectroscopic confirmation."
+ },
+ {
+  "key": "dust_lane",
+  "name": "Western dark dust braid - most obscured part of the field",
+  "ra": 159.469,
+  "dec": -58.945,
+  "size_arcsec": 420,
+  "status": "Herschel protostars known; NIR stellar census new",
+  "bar": 30,
+  "desc": "Filamentary dark lanes. The extinction map (background-star H-Ks) peaks here, and IR-excess candidates follow the filaments. Arcsecond-scale extinction mapping of this lane has not been published (only ~36\" Herschel maps exist)."
+ },
+ {
+  "key": "ngc3293",
+  "name": "NGC 3293 - the Little Jewel Box",
+  "ra": 158.96,
+  "dec": -58.23,
+  "size_arcsec": 360,
+  "status": "known (Gaia-ESO, Chandra Preibisch+2017)",
+  "bar": 30,
+  "desc": "Older (~8-20 Myr) open cluster with blue supergiants. Very few IR-excess candidates (disks have dispersed), X-ray-type candidates dominate, and extinction is low - the classifier separates it cleanly from the young embedded groups. Hot-star temperatures from the composite are underestimated (see caveats)."
+ },
+ {
+  "key": "st21",
+  "name": "Planetary nebula St 21",
+  "ra": 159.336,
+  "dec": -58.9953,
+  "size_arcsec": 60,
+  "status": "known true PN (HASH); Roman: resolved shell + central star",
+  "bar": 5,
+  "show_candidates": false,
+  "marks": [
+   [
+    159.336,
+    -58.9953,
+    "St 21"
+   ]
+  ],
+  "desc": "Round ~12\" shell with a central star, seen through the Carina dust. This is very probably the 'distant planetary nebula captured in detail for the first time' in NASA's Roman release (inferred, not confirmed by NASA)."
+ },
+ {
+  "key": "smgps_galaxy",
+  "name": "Background spiral seen through the Milky Way: SMGPS-HI J103659-591113",
+  "ra": 159.2495,
+  "dec": -59.1877,
+  "size_arcsec": 110,
+  "status": "known HI galaxy (MeerKAT SMGPS, Rajohnson+2024; 2MASS J10365991-5911146)",
+  "bar": 10,
+  "show_candidates": false,
+  "marks": [
+   [
+    159.2496,
+    -59.1874,
+    "galaxy"
+   ]
+  ],
+  "desc": "An inclined disk galaxy ~30\" long behind the Galactic plane, known from HI 21-cm surveys of the Zone of Avoidance. Roman resolves its disk in the near-IR. Probably NASA's 'background galaxy visible through the dust' close-up (inferred). Note: our star classifier wrongly flagged its knots as YSOs - a known failure mode we filter by morphology."
+ },
+ {
+  "key": "edgeon_cand",
+  "name": "NEW: edge-on galaxy candidate",
+  "ra": 158.9144,
+  "dec": -58.0255,
+  "size_arcsec": 35,
+  "status": "no NED entry within 9\" (SIMBAD unavailable at check time)",
+  "bar": 2,
+  "show_candidates": false,
+  "desc": "Thin orange streak (~5\") with a brighter centre, smooth and spike-free: the morphology of an edge-on background galaxy seen through A_V of several magnitudes. Candidate only."
+ },
+ {
+  "key": "cometary",
+  "name": "NEW: cometary nebula / outflow cavity",
+  "ra": 159.2489,
+  "dec": -58.4099,
+  "size_arcsec": 45,
+  "status": "no NED entry within 9\"",
+  "bar": 2,
+  "show_candidates": false,
+  "desc": "Compact bright head with a curved tail inside red nebulosity north of Gum 31 - could be a cometary globule shaped by the HII region, or a reflection-nebula outflow cavity of a young star. Candidate only."
+ },
+ {
+  "key": "globule",
+  "name": "NEW: isolated globule inside the Gum 31 cavity",
+  "ra": 159.4249,
+  "dec": -58.7561,
+  "size_arcsec": 45,
+  "status": "no NED entry within 9\"",
+  "bar": 2,
+  "show_candidates": false,
+  "desc": "Small (~3\") dark-red globule with a bright rim facing the cavity, floating in the ionized interior - like the 'evaporating gaseous globules' seen in other HII regions. Such objects can host a single forming star. Candidate only."
+ },
+ {
+  "key": "dc5",
+  "name": "Open cluster DC 5 (south-east)",
+  "ra": 159.994,
+  "dec": -59.19,
+  "size_arcsec": 180,
+  "status": "known (MWSC DC 5)",
+  "bar": 20,
+  "desc": "A loose, low-extinction group of X-ray-type candidates matched to the catalogued cluster DC 5 - an older, dispersed population in the outskirts, part of the 'distributed' Carina population whose membership has not been mapped at Roman depth."
+ },
+ {
+  "key": "gaia_asoi_05556",
+  "name": "Gaia DR4 wobble star Gaia-ASOI-05556 (foreground K dwarf)",
+  "ra": 159.649336,
+  "dec": -59.013424,
+  "size_arcsec": 30,
+  "bar": 3,
+  "show_candidates": false,
+  "status": "Gaia DR4 astrometric companion candidate (new; Dec 2026 release)",
+  "marks": [
+   [
+    159.649336,
+    -59.013424,
+    "ASOI-05556"
+   ]
+  ],
+  "desc": "The only Gaia DR4 exoplanet-candidate host inside the Roman image. A K dwarf (Teff ~5100 K, logg 4.5, G=14.6) at 457 pc, far in front of the Carina clouds (2.3 kpc). Gaia's 5.5-yr astrometry shows a wobble: orbit P=1799 d (4.9 yr), e=0.26, photocentre semi-major axis 0.13 mas, i.e. a companion at ~2.7 AU. The mass is only bracketed (15-715 M_Jup; Gaia P_planet=0.59, P_brown-dwarf=0.76), so this is most likely a brown dwarf or a super-Jupiter. Roman sees it as an isolated foreground star (the companion is ~6 mas away, unresolvable)."
+ }
+]

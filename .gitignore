@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+work/
+l2/
+cats/
+data/
+*.parquet
+*.npy
+*.npz
+*.log

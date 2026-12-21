@@ -1,0 +1,36 @@
+{
+ "n_all": 9581,
+ "n_potential": 4665,
+ "tier_all": {
+  "D Gaia DR4 only": 8786,
+  "X doubtful (evidence against)": 465,
+  "B independently supported": 151,
+  "A already confirmed": 147,
+  "X? mixed (for and against)": 20,
+  "C Gaia DR3 + DR4 agree": 12
+ },
+ "tier_potential": {
+  "D Gaia DR4 only": 4123,
+  "X doubtful (evidence against)": 251,
+  "B independently supported": 143,
+  "A already confirmed": 131,
+  "X? mixed (for and against)": 13,
+  "C Gaia DR3 + DR4 agree": 4
+ },
+ "n_with_hgca_or_pma": 443,
+ "n_harps": 105,
+ "n_toi": 728,
+ "hz_potential": {
+  "": 3629,
+  "conservative HZ": 571,
+  "unknown": 308,
+  "optimistic HZ": 157
+ },
+ "n_hz_not_doubtful": 682,
+ "hz_by_tier": {
+  "D Gaia DR4 only": 658,
+  "A already confirmed": 20,
+  "B independently supported": 3,
+  "C Gaia DR3 + DR4 agree": 1
+ }
+}

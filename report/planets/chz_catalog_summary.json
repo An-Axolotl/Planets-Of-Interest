@@ -1,0 +1,27 @@
+{
+ "cross_catalog": {
+  "NOT CHZ": 263,
+  "POTENTIALLY NEW (mass not pinned below 13 M_J)": 256,
+  "RULED OUT": 163,
+  "POTENTIALLY NEW": 32,
+  "KNOWN": 11,
+  "SUSPECTED BY OTHERS (mass not pinned below 13 M_J)": 3,
+  "SUSPECTED BY OTHERS": 2
+ },
+ "strong_giants": {
+  "3 Gaia orbit, planet mass": 9,
+  "1 confirmed planet": 1
+ },
+ "small_planets": {
+  "PHL only (our flux says outside CHZ)": 23,
+  "disputed: PHL optimistic only": 21,
+  "strong: both catalogues, robust": 14,
+  "disputed: not in PHL conservative": 7,
+  "both catalogues (edge of CHZ)": 6
+ },
+ "small_strong_with_spectra": [
+  "TRAPPIST-1 e",
+  "TRAPPIST-1 f"
+ ],
+ "simbad_used": true
+}
