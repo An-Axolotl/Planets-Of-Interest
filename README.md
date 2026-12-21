@@ -13,9 +13,9 @@ Finding likely new habitable-zone planets in Gaia DR4, and mapping star formatio
 
 </div>
 
-## Goal
+## Overview
 
-Rank the habitable-zone planets that Gaia DR4 has just revealed, from likely to unlikely, using every public dataset that can test them. Classify and map the young stars in Roman's Carina image.
+Gaia's fourth data release measures the tiny orbital wobble of thousands of nearby stars, revealing giant planets that no other survey has seen. Many of these companions orbit in their star's habitable zone, but each is a single, unconfirmed detection that could also be a brown dwarf, a faint stellar companion or an artefact. This repository presents a pipeline that ranks these candidates by how likely they are to be real, new habitable-zone planets. It cross-checks every Gaia orbit against more than 20 public archives, places it against a conservative habitable zone, tests it again with archival radial velocities, accelerations and companion light, and combines the evidence with Bayes' rule into a probability for each hypothesis. Applied to 9,581 Gaia DR4 companions, the pipeline narrows them to 293 unconfirmed habitable-zone candidates, with 10 likely and an expected 54 real planets among them. The same tools classify 2.1 million sources in Roman's first image of the Carina Nebula and map its dust, young stars and 16 regions of interest.
 
 ## What's here
 
@@ -28,17 +28,13 @@ Rank the habitable-zone planets that Gaia DR4 has just revealed, from likely to 
 
 ## Results
 
-<img src="docs/funnel.png" width="70%">
+<img src="docs/fig_candidates.png" width="100%">
 
-<sub>From 9,581 Gaia wobbles to 10 likely new habitable-zone planets.</sub>
+<sub>**From Gaia orbits to ranked candidates.** **a**, Selection: 9,581 companions narrow to 10 with P > 0.6. **b**, Posterior class probabilities for the top 20; the black tick is the ranking score, P(planet) × P(orbit stays habitable), with the Gaia mass range on the right. Most remaining doubt is "false signal", because no other instrument has observed these stars yet. **c**, Scores for all 293 candidates; summing them predicts about 54 real habitable-zone planets.</sub>
 
-<img src="docs/rv_check.png" width="40%"> <img src="docs/habitable_zone.png" width="55%">
+<img src="docs/fig_validation.png" width="100%">
 
-<sub>**Left:** decades-old radial velocities show the wobble Gaia predicts for known planets, so the Gaia orbits are trustworthy. **Right:** candidates (blue, darker = more likely) mostly receive about half of Earth's sunlight, near the cool edge of the habitable zone.</sub>
-
-<img src="docs/probabilities.png" width="62%">
-
-<sub>Top 15 by probability of being a new habitable-zone planet. The remaining doubt is mostly "false signal": none of them has been observed by anyone else yet.</sub>
+<sub>**Where the candidates sit, and why the Gaia orbits can be trusted.** **a**, Candidates (blue, larger and darker = more likely) against the conservative and optimistic habitable zones. Most receive about half of Earth's sunlight, near the cool edge. **b**, For known planets, the radial-velocity wobble fitted to decades of Keck, Lick and HARPS data matches the wobble predicted from the Gaia orbit (14 of 19 within ±30%). One HARPS fit lies off scale.</sub>
 
 <img src="docs/finders.jpg" width="100%">
 
@@ -116,7 +112,7 @@ planets/             Gaia DR4 planets
   4_verify/            archival RVs, accelerations, dark companions, microlensing
   5_rank/              P(planet), ranked list, finders
 results/             catalogues (CSV / JSON) and detailed notes
-docs/                README figures (readme_figs.py, method_figure.py)
+docs/                README figures (paper_figs.py, method_figure.py, readme_figs.py)
 ```
 
 ```bash
