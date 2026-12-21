@@ -2,6 +2,7 @@
 import json, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, FancyArrowPatch, Ellipse
 from PIL import Image
 from astropy.io import fits
@@ -24,7 +25,7 @@ def panel(row, i, n, title, sub, left=0.075, right=0.995, gap=0.028):
     ax = fig.add_axes([x, y, w, h])
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values(): s.set_visible(False)
-    ax.set_title(title, fontsize=11.5, fontweight='bold', color=TXT, pad=6, loc='left')
+    ax.set_title(title, fontsize=11.5, fontweight='bold', color=TXT, pad=6, loc='left', y=1.0)
     if isinstance(sub, str): fig.text(x, y - 0.045, sub, ha='left', va='center', fontsize=9.5, color=TXT2)
     else:                                   # coloured key: [(word, colour), ...], words placed one after another
         t = fig.text(x, y - 0.045, sub[0][0], ha='left', va='center', fontsize=9.5, color=sub[0][1], fontweight='bold')
@@ -78,24 +79,47 @@ ax.imshow(Image.open('docs/hero.jpg'), aspect='auto')
 # ---------------- Gaia row ----------------
 top = R.iloc[0]
 T = pd.read_csv('cats/signs/dr4_orbit_ti.csv'); o = T[(T.source_id == top.source_id) & T.a_thiele_innes.notna()].iloc[0]
-E = np.linspace(0, 2 * np.pi, 300); X, Y = np.cos(E) - o.eccentricity, np.sqrt(1 - o.eccentricity ** 2) * np.sin(E)
-dra, dde = o.b_thiele_innes * X + o.g_thiele_innes * Y, o.a_thiele_innes * X + o.f_thiele_innes * Y
-ax = panel(BOT, 0, 6, '1  Gaia DR4', 'star wobble')
-ax.plot(dra, dde, color=ORANGE, lw=2); ax.scatter([0], [0], marker='+', s=60, color=TXT, lw=1)
-ax.scatter(dra[40], dde[40], s=90, color=YELLOW, edgecolor=TXT, lw=0.6, zorder=3)
-ax.set_aspect('equal'); ax.invert_xaxis(); lim = 1.25 * max(abs(dra).max(), abs(dde).max())
-ax.set_xlim(lim, -lim); ax.set_ylim(-lim, lim)
-ax.plot([lim * 0.9, lim * 0.9 - 0.1], [-lim * 0.85] * 2, color=TXT, lw=1.5); ax.text(lim * 0.9 - 0.05, -lim * 0.75, '0.1 mas', ha='center', fontsize=8, color=TXT2)
+def kepler(M, e):
+    E_ = M.copy()
+    for _ in range(30): E_ = E_ - (E_ - e * np.sin(E_) - M) / (1 - e * np.cos(E_))
+    return E_
+tt = np.linspace(0, 2.6 * o.period, 900)                       # days, about three orbits
+Ek = kepler(2 * np.pi * tt / o.period, o.eccentricity)
+Xk, Yk = np.cos(Ek) - o.eccentricity, np.sqrt(1 - o.eccentricity ** 2) * np.sin(Ek)
+wob = np.stack([o.b_thiele_innes * Xk + o.g_thiele_innes * Yk, o.a_thiele_innes * Xk + o.f_thiele_innes * Yk])
+wob = wob / np.abs(wob).max()                                  # exaggerated: the real wobble is ~0.15 mas
+u = tt / tt.max()                                              # straight-line motion across the panel
+base = np.stack([-0.9 + 1.8 * u, -0.55 + 1.1 * u])
+path = base + 0.15 * wob
+ax = panel(BOT, 0, 6, '1  Gaia DR4', 'star wobbles: an unseen planet')
+ax.plot(base[0], base[1], color=GREY, lw=1.2, ls=(0, (3, 2)))
+ax.set_box_aspect(1)
+ax.plot(path[0], path[1], color=ORANGE, lw=1.8)
+for k in np.linspace(60, 840, 6).astype(int):
+    ax.scatter(path[0, k], path[1, k], s=16, color=YELLOW, edgecolor=TXT, lw=0.4, zorder=3)
+ax.scatter(path[0, -1], path[1, -1], s=90, marker='*', color=YELLOW, edgecolor=TXT, lw=0.6, zorder=4)
+ax.legend(handles=[Line2D([], [], color=ORANGE, lw=1.8), Line2D([], [], color=GREY, lw=1.2, ls=(0, (3, 2)))], labels=['with planet', 'no planet'],
+          loc='upper left', frameon=False, fontsize=8, handlelength=1.6, borderaxespad=0)
+ax.text(0.98, 0.02, 'path on the sky, wobble exaggerated', transform=ax.transAxes, ha='right', fontsize=7, color=TXT2)
+ax.set_xlim(-1.05, 1.05); ax.set_ylim(-1.05, 1.05); ax.set_aspect('equal')
 
 J = json.load(open(P + 'cross_check_summary.json'))['tier_potential']
-ax = panel(BOT, 1, 6, '2  Cross-check', 'other surveys')
-parts = [('known', J['A already confirmed'], AQUA), ('supported', J['B independently supported'] + J['C Gaia DR3 + DR4 agree'], BLUE),
-         ('Gaia only', J['D Gaia DR4 only'], '#d6d6d6'), ('doubtful', J['X doubtful (evidence against)'] + J['X? mixed (for and against)'], ORANGE)]
-v = np.array([p[1] for p in parts], float); v = np.log10(v)  # log so the small groups stay visible
-ax.barh(range(4)[::-1], v, color=[p[2] for p in parts], height=0.66)
-for k, p in enumerate(parts): ax.text(0.08, 3 - k, f'{p[0]}  {p[1]:,}', va='center', fontsize=8.5, color=TXT)
-ax.set_xlim(0, 3.8); ax.set_ylim(-0.6, 3.6); square(ax); ax.spines['bottom'].set_visible(False)
-
+groups = [('known', J['A already confirmed'], AQUA), ('supported', J['B independently supported'] + J['C Gaia DR3 + DR4 agree'], BLUE),
+          ('doubtful', J['X doubtful (evidence against)'] + J['X? mixed (for and against)'], ORANGE), ('Gaia only', J['D Gaia DR4 only'], '#d9d9d9')]
+per = 25; ncol = 17
+cells = [c for _, n_, c in groups for _ in range(int(round(n_ / per)))]
+ax = panel(BOT, 1, 6, '2  Cross-check', 'vs 20+ other surveys')
+for k, c in enumerate(cells):
+    ax.add_patch(plt.Rectangle((k % ncol, -(k // ncol)), 0.82, 0.82, color=c, lw=0))
+nrow = (len(cells) + ncol - 1) // ncol
+ax.set_xlim(-0.2, ncol); ax.set_ylim(-nrow - 3.2, 1.0)
+t_ = None
+for name, n_, c in groups:
+    c = c if name != 'Gaia only' else '#8a8a8a'
+    t_ = ax.text(0, -nrow - 0.9, name, fontsize=8, color=c, fontweight='bold', va='center') if t_ is None else \
+        ax.annotate(name, xy=(1, 0.5), xycoords=t_, xytext=(5, 0), textcoords='offset points', va='center', fontsize=8, color=c, fontweight='bold')
+ax.set_box_aspect(1)
+ax.text(0, -nrow - 2.4, f'each square = {per} of 4,665 candidates', fontsize=7.2, color=TXT2, va='center')
 
 def seff(t, c):
     t = np.clip(t, 2600, 7200) - 5780
@@ -127,13 +151,29 @@ ax.set_xlim(0, 1); ax.set_ylim(-190, 290); square(ax)
 ax.legend(loc='upper center', ncol=2, frameon=False, fontsize=7.5, handlelength=1, columnspacing=0.8, borderaxespad=0.2)
 ax.text(0.03, 0.04, '109 Psc b', transform=ax.transAxes, fontsize=8, color=TXT2)
 
+def logfrac(lo, hi, a_, b_):                                    # same prior as planets/5_rank/infer.py
+    lo, hi = max(lo, 0.05), max(hi, lo * 1.0001); x0, x1 = np.log(max(lo, a_)), np.log(min(hi, b_))
+    return max(x1 - x0, 0) / (np.log(hi) - np.log(lo))
+ex = R[R.gaia_candidate_id.str.startswith('Gaia-ASOI-06895')].iloc[0]
+lo, hi = (float(v) for v in ex.mass_range_MJ.split('-'))
+fl = pd.read_csv(P + 'gaia_dr4_planet_systems.csv', usecols=['source_id', 'k1_gold_sample', 'k1_strict_sample'], low_memory=False)
+fl = fl[fl.source_id == ex.source_id].iloc[0]
+ps = 0.05 if str(fl.k1_gold_sample).lower() == 'true' else 0.10 if str(fl.k1_strict_sample).lower() == 'true' else 0.20
+f_ = np.array([logfrac(lo, hi, 0, 13), logfrac(lo, hi, 13, 80), logfrac(lo, hi, 80, 1e5)]) * np.array([1.0, 0.15, 1.0])
+f_ = 0.9 * f_ / f_.sum() + 0.1 * np.array([0, 0, 1.0])
+prior = np.append((1 - ps) * f_, ps); post = ex[['P_planet', 'P_brown_dwarf', 'P_stellar_or_blend', 'P_spurious']].values.astype(float)
+print("prior check", prior.round(3), ex.prior_planet); assert abs(prior[0] - ex.prior_planet) < 0.01
 ax = panel(BOT, 4, 6, '5  Infer', [('planet', BLUE), ('BD', AQUA), ('star', ORANGE), ('false', GREY)])
-Tt = R.head(6).iloc[::-1]; left = np.zeros(len(Tt))
-for col, c in [('P_planet', BLUE), ('P_brown_dwarf', AQUA), ('P_stellar_or_blend', ORANGE), ('P_spurious', GREY)]:
-    ax.barh(range(len(Tt)), Tt[col], left=left, color=c, height=0.72, edgecolor='white', lw=1); left += Tt[col].values
-ax.set_xlim(0, 1); square(ax); ax.spines['left'].set_visible(False)
-ax.set_xticks([]); ax.spines['bottom'].set_visible(False)
-
+for yb, vals, lab in [(1.0, prior, 'before'), (0.0, post, 'after')]:
+    left = 0
+    for v_, c in zip(vals, [BLUE, AQUA, ORANGE, GREY]):
+        ax.barh(yb, v_, left=left, color=c, height=0.34, lw=0); left += v_
+    ax.text(-0.03, yb, lab, ha='right', va='center', fontsize=8.5, color=TXT)
+    ax.text(prior[0] / 2 if lab == 'before' else post[0] / 2, yb, f'{vals[0]:.2f}', ha='center', va='center', fontsize=8, color='white', fontweight='bold')
+ax.annotate('', xy=(0.12, 0.22), xytext=(0.12, 0.78), arrowprops=dict(arrowstyle='-|>', color=TXT2, lw=0.9))
+ax.text(0.17, 0.5, 'Gaia RVs: < 42 M$_J$\nno bright twin', va='center', fontsize=7.3, color=TXT2)
+ax.text(0, 1.38, '#10  ASOI 06895', fontsize=8, color=TXT, va='center')
+ax.set_xlim(-0.3, 1.02); ax.set_ylim(-0.45, 1.6); ax.set_box_aspect(1)
 
 d = fits.getdata(f'cats/finders/{top.source_id}.fits').astype(float); lo, hi = np.nanpercentile(d, [5, 99.7])
 ax = panel(BOT, 5, 6, '6  Rank', 'top candidate')
