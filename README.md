@@ -5,7 +5,7 @@
 
 Finding likely new habitable-zone planets in Gaia DR4, and mapping star formation in Roman's first image of Carina.
 
-[Results](#results) | [Regions](#regions-of-interest) | [Method](#method) | [Layout](#repository-layout) | [Ranked list](results/planets/final_ranked_hz_planets.csv)
+[Results](#results) | [Regions](#regions-of-interest) | [Method](#method) | [Layout](#repository-layout) | [Datasets](#datasets) | [Ranked list](results/planets/final_ranked_hz_planets.csv)
 
 <img src="docs/hero.jpg" width="100%">
 
@@ -92,8 +92,12 @@ Rank the habitable-zone planets that Gaia DR4 has just revealed, from likely to 
 
 <img src="docs/method.png" width="100%">
 
-- **Roman:** detect sources, then train a classifier on stars that 2MASS, Gaia, Chandra and Herschel have already labelled. Map extinction and young stars, then label the regions.
-- **Planets:** start from Gaia DR4 orbits and cross-check each against radial-velocity archives and catalogues. Place each orbit against the habitable zone (Kopparapu 2014, ±20%). Test it again with archival RVs, Gaia's own RVs, proper-motion changes and the light from any companion. Combine the evidence with Bayes' rule into P(planet), then rank by P(planet) × P(the orbit stays habitable).
+<sub>A real example of each stage. **Roman:** detected sources in the Cosmic Cliffs, the same stars by class, the dust map with young-star clusters outlined, and the labelled regions. **Gaia:** the wobble Gaia measured for candidate #1, how the 4,665 candidates fare against other surveys, candidates against the habitable zone (★ = Earth), archival Keck velocities matching Gaia's prediction for 109 Psc b, probabilities for the top six, and candidate #1 circled.</sub>
+
+- **Roman:** detect sources, then train a classifier on stars that 2MASS, Gaia, Chandra and Herschel have already labelled. Map dust and young stars, then label the regions.
+- **Planets:** start from Gaia DR4 orbits, cross-check them against other surveys, keep those in the conservative habitable zone, then test them again with archival RVs, Gaia's own RVs, accelerations and companion light. Bayes' rule turns the evidence into P(planet); the ranking is P(planet) × P(the orbit stays habitable).
+
+**Conservative habitable zone.** Starlight where liquid water stays stable on an Earth-like planet (Kopparapu et al. 2014): from the runaway-greenhouse edge (inner) to the maximum-greenhouse edge (outer). Each planet's light is averaged over its eccentric orbit, using the star's Gaia luminosity and temperature. A candidate counts only if it stays inside after a ±20% change in starlight, and its star is not hotter than 7,200 K or evolved (log g < 3.9). The optimistic zone (recent Venus to early Mars) is reported but not ranked.
 
 ## Repository layout
 
@@ -112,7 +116,7 @@ planets/             Gaia DR4 planets
   4_verify/            archival RVs, accelerations, dark companions, microlensing
   5_rank/              P(planet), ranked list, finders
 results/             catalogues (CSV / JSON) and detailed notes
-docs/                README figures (readme_figs.py)
+docs/                README figures (readme_figs.py, method_figure.py)
 ```
 
 ```bash
@@ -121,3 +125,20 @@ python planets/5_rank/infer.py      # run any step from the repo root
 ```
 
 <sub>Inside each folder, run `fetch_*.py` first, then the other scripts. Large inputs are not in the repo: put the Roman composite TIFF in `data/`; `dl_roman.py` and the `fetch_*` scripts download the rest. Full notes are in [`results/README.md`](results/README.md).</sub>
+
+## Datasets
+
+| Dataset | Used for |
+|---|---|
+| [Roman WFI first-light Carina image](https://science.nasa.gov/mission/roman-space-telescope/) and calibrated L2 frames ([MAST](https://mast.stsci.edu)) | the image, photometry |
+| [Gaia DR3 & DR4](https://gea.esac.esa.int/archive/) | star properties; DR4 orbits are the planet candidates |
+| [2MASS](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=II/246), [AllWISE](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=II/328), [VISTA Carina](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/572/A116) | infrared colours, classifier labels |
+| Chandra [CCCP](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/194/2), [Gum 31](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/564/A120), [NGC 3293](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/605/A85); [Pan-Carina YSOs](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/194/14); [Herschel](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/549/A67) | young-star and protostar labels |
+| Carina literature catalogues: [clusters](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/640/A1), [ATLASGAL](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/568/A41), [WISE HII](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/212/1), [HH jets](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/MNRAS/405/1153), [dark clouds](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/PASJ/57/S1), [NED](https://ned.ipac.caltech.edu) | naming regions, spotting new ones |
+| [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu), [exoplanet.eu](https://exoplanet.eu), [SIMBAD](https://simbad.cfa.harvard.edu), [PHL Habitable Worlds](https://phl.upr.edu/hwc) | known planets, who else found them |
+| Archival RVs: [Keck HIRES](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/153/208), [Lick](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/210/5), [HARPS RVBank](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/636/A74), [California Legacy Survey](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/255/8), [LAMOST](https://www.lamost.org); spectra in [ESO](https://archive.eso.org) and [KOA](https://koa.ipac.caltech.edu) | is the predicted wobble there? |
+| Hipparcos–Gaia accelerations: [Brandt 2021](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/254/42), [Kervella 2022](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/657/A7) | long-term pull on the star |
+| Binaries: [SB9](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/sb9), [WDS](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/wds), [Multiple Star Catalog](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/235/6), [TESS eclipsing binaries](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/258/16) | ruling out stellar companions |
+| [HEASARC](https://heasarc.gsfc.nasa.gov) X-ray, [IRSA](https://irsa.ipac.caltech.edu) AllWISE, [MAST](https://mast.stsci.edu) GALEX | star activity, dust, UV |
+| [Klüter 2022 microlensing predictions](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/163/176) | future lensing events |
+| [DSS2 via SkyView](https://skyview.gsfc.nasa.gov) | finder images |

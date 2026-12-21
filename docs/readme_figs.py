@@ -137,30 +137,7 @@ ax.annotate('Roman field', (mw([159.4])[0], np.radians(-58.4)), xytext=(12, -16)
 ax.set_xticklabels([]); ax.set_yticklabels([]); ax.grid(True, color=GRID)
 fig.tight_layout(); fig.savefig('docs/sky.png', dpi=150); plt.close(fig)
 
-# ---------- method ----------
-fig, ax = plt.subplots(figsize=(13, 4.4)); ax.set_xlim(0, 13); ax.set_ylim(0, 4.4); ax.set_axis_off()
-def box(x, y, w, t, sub, c):
-    ax.add_patch(FancyBboxPatch((x, y), w, 1.05, boxstyle='round,pad=0.02,rounding_size=0.12', fc=c, ec='none'))
-    ax.text(x + w / 2, y + 0.68, t, ha='center', va='center', fontsize=11.5, color='white', fontweight='bold')
-    ax.text(x + w / 2, y + 0.3, sub, ha='center', va='center', fontsize=9, color='white')
-def arrow(x0, x1, y):
-    ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle='-|>', mutation_scale=16, color='#8a8a8a', lw=1.6))
-ax.text(0.05, 4.05, 'Roman image', fontsize=12, color=TXT, fontweight='bold')
-row1 = [('Detect', '2.1 M sources', '#7fa9d9'), ('Classify', 'trained on 2MASS, Gaia,\nChandra, Herschel', '#4f8fd8'),
-        ('Map', 'extinction, young stars', '#2f74c4'), ('Regions', '16 labelled', '#1b5aa3')]
-row2 = [('Gaia DR4', '9,581 wobbling stars', '#f2a26f'), ('Cross-check', 'RVs, catalogues,\nX-ray, infrared', '#ee8a4b'),
-        ('Habitable zone', 'Kopparapu, ±20%', '#e7752f'), ('Verify', 'RV fits, accelerations,\nlight, artefacts', '#d4621c'),
-        ('Infer', 'P(planet | evidence)', '#b9500f'), ('Rank', 'new HZ planets', '#8f3b08')]
-w1, g1 = 2.6, 0.67
-for i, (t, s_, c) in enumerate(row1):
-    x = 0.05 + i * (w1 + g1); box(x, 2.75, w1, t, s_, c)
-    if i: arrow(x - g1 + 0.06, x - 0.06, 3.27)
-ax.text(0.05, 1.75, 'Planets', fontsize=12, color=TXT, fontweight='bold')
-w2, g2 = 1.85, 0.36
-for i, (t, s_, c) in enumerate(row2):
-    x = 0.05 + i * (w2 + g2); box(x, 0.4, w2, t, s_, c)
-    if i: arrow(x - g2 + 0.04, x - 0.04, 0.92)
-fig.savefig('docs/method.png', dpi=150, bbox_inches='tight'); plt.close(fig)
+# method figure: docs/method_figure.py
 print('docs done', steps)
 
 # ---------- every region, clean crop: number + name only ----------
