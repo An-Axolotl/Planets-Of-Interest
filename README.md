@@ -5,7 +5,7 @@
 
 Finding likely new habitable-zone planets in Gaia DR4, and mapping star formation in Roman's first image of Carina.
 
-[Results](#results) | [Regions](#regions-of-interest) | [Method](#method) | [Ranked list](report/planets/final_ranked_hz_planets.csv)
+[Results](#results) | [Regions](#regions-of-interest) | [Method](#method) | [Layout](#repository-layout) | [Ranked list](results/planets/final_ranked_hz_planets.csv)
 
 <img src="docs/hero.jpg" width="100%">
 
@@ -57,7 +57,7 @@ Rank the habitable-zone planets that Gaia DR4 has just revealed, from likely to 
 | 9 | Gaia-ASOI-04955 | 0.72 | 7.7–11.1 | 492 | 299 | Gaia orbit only |
 | 10 | Gaia-ASOI-06895 | 0.67 | 3.0–1111 | 798 | 98 | Gaia RVs rule out a star; mass still open |
 
-<sub>Full list of 293 in [`final_ranked_hz_planets.csv`](report/planets/final_ranked_hz_planets.csv), with a circled finder for each in [`docs/finders/`](docs/finders). All are gas giants, so habitability would rest on their moons. Confirmation needs precise radial velocities: the predicted wobble is 100–330 m/s.</sub>
+<sub>Full list of 293 in [`final_ranked_hz_planets.csv`](results/planets/final_ranked_hz_planets.csv), with a circled finder for each in [`docs/finders/`](docs/finders). All are gas giants, so habitability would rest on their moons. Confirmation needs precise radial velocities: the predicted wobble is 100–330 m/s.</sub>
 
 <img src="docs/sky.png" width="60%">
 
@@ -95,4 +95,29 @@ Rank the habitable-zone planets that Gaia DR4 has just revealed, from likely to 
 - **Roman:** detect sources, then train a classifier on stars that 2MASS, Gaia, Chandra and Herschel have already labelled. Map extinction and young stars, then label the regions.
 - **Planets:** start from Gaia DR4 orbits and cross-check each against radial-velocity archives and catalogues. Place each orbit against the habitable zone (Kopparapu 2014, ±20%). Test it again with archival RVs, Gaia's own RVs, proper-motion changes and the light from any companion. Combine the evidence with Bayes' rule into P(planet), then rank by P(planet) × P(the orbit stays habitable).
 
-<sub>Scripts run in this order: `planets.py`, `confirm.py`, `hz_catalog.py`, `verify.py`, `signs.py`, `infer.py`, `final_figures.py`, `readme_figs.py`. Full notes are in [`report/README.md`](report/README.md).</sub>
+## Repository layout
+
+```
+poi/                 shared helpers: image WCS, cut-outs, catalogue matching, VizieR access
+roman/               Roman Carina image
+  1_image/             WCS, tiling, source detection, features
+  2_catalogs/          2MASS / Gaia / Chandra / Herschel labels
+  3_classify/          classifier + calibration
+  4_maps/              extinction & young-star maps, groups, labelled regions
+  5_calibrated/        calibrated (L2) photometry + Gaia DR4 check
+planets/             Gaia DR4 planets
+  1_catalog/           DR4 orbits -> planet candidates
+  2_confirm/           cross-check against archives, habitable zone
+  3_habitable/         conditions for life, conservative-zone catalogue
+  4_verify/            archival RVs, accelerations, dark companions, microlensing
+  5_rank/              P(planet), ranked list, finders
+results/             catalogues (CSV / JSON) and detailed notes
+docs/                README figures (readme_figs.py)
+```
+
+```bash
+pip install -e .                    # installs the poi helpers
+python planets/5_rank/infer.py      # run any step from the repo root
+```
+
+<sub>Inside each folder, run `fetch_*.py` first, then the other scripts. Large inputs are not in the repo: put the Roman composite TIFF in `data/`; `dl_roman.py` and the `fetch_*` scripts download the rest. Full notes are in [`results/README.md`](results/README.md).</sub>

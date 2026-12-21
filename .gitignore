@@ -10,8 +10,9 @@ data/
 *.log
 # wordy working figures stay local; the repo keeps the minimal ones in docs/
 figs/
-report/*.png
-report/*.jpg
-report/regions/
-report/planets/*.png
-report/planets/finders/
+results/*.png
+results/*.jpg
+results/regions/
+results/planets/*.png
+results/planets/finders/
+*.egg-info/

@@ -1,0 +1,16 @@
+[project]
+name = "planets-of-interest"
+version = "1.0.0"
+description = "Planets Of Interest: Gaia + Roman Dataset Analysis"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=2.0", "pandas>=2.2", "scipy>=1.13", "scikit-learn>=1.5", "matplotlib>=3.9",
+  "pillow>=10", "astropy>=6.1", "astroquery>=0.4.7", "pyvo>=1.5", "pyavm>=0.9.6", "requests>=2.31",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["poi"]
