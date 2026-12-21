@@ -42,7 +42,7 @@ Rank the habitable-zone planets that Gaia DR4 has just revealed, from likely to 
 
 <img src="docs/finders.jpg" width="100%">
 
-<sub>Top 12 host stars, circled (DSS2, 6′ wide). Numbers: score, distance.</sub>
+<sub>Top 12 host stars, circled (DSS2, 6′ wide).</sub>
 
 | # | Candidate | P(planet) | Mass (M<sub>J</sub>) | Orbit (d) | Dist (pc) | What helps |
 |---|---|---|---|---|---|---|
@@ -57,7 +57,7 @@ Rank the habitable-zone planets that Gaia DR4 has just revealed, from likely to 
 | 9 | Gaia-ASOI-04955 | 0.72 | 7.7–11.1 | 492 | 299 | Gaia orbit only |
 | 10 | Gaia-ASOI-06895 | 0.67 | 3.0–1111 | 798 | 98 | Gaia RVs rule out a star; mass still open |
 
-<sub>Full list of 293 in [`final_ranked_hz_planets.csv`](report/planets/final_ranked_hz_planets.csv), with a circled finder for each in [`report/planets/finders/`](report/planets/finders). All are gas giants, so habitability would rest on their moons. Confirmation needs precise radial velocities: the predicted wobble is 100–330 m/s.</sub>
+<sub>Full list of 293 in [`final_ranked_hz_planets.csv`](report/planets/final_ranked_hz_planets.csv), with a circled finder for each in [`docs/finders/`](docs/finders). All are gas giants, so habitability would rest on their moons. Confirmation needs precise radial velocities: the predicted wobble is 100–330 m/s.</sub>
 
 <img src="docs/sky.png" width="60%">
 
@@ -67,7 +67,7 @@ Rank the habitable-zone planets that Gaia DR4 has just revealed, from likely to 
 
 <img src="docs/regions.jpg" width="100%">
 
-<sub>Close-ups from the Roman image, numbered as on the overview. 7, 12 and 14 have no catalogue entry and are candidate new objects.</sub>
+<sub>Close-ups from the Roman image, numbered as on the overview; all 16 are in [`docs/regions/`](docs/regions). 7, 12 and 14 have no catalogue entry and are candidate new objects.</sub>
 
 | # | Region | Why it matters |
 |---|---|---|

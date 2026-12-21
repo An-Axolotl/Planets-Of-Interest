@@ -124,7 +124,6 @@ for a, r in zip(axs.ravel(), R.head(12).itertuples()):
     a.imshow(np.clip((d - lo) / (hi - lo), 0, 1) ** 0.6, cmap='gray_r', origin='lower')
     a.add_patch(Circle((d.shape[1] / 2, d.shape[0] / 2), 20, fill=False, ec='#e0115f', lw=1.8))
     a.set_title(f"#{r.rank}  {r.gaia_candidate_id.split(';')[0].replace('Gaia-ASOI-', 'ASOI ')}", fontsize=10.5, color=TXT, loc='left')
-    a.text(0.0, -0.04, f'{r.score:.2f}   {r.dist_pc:.0f} pc', transform=a.transAxes, fontsize=9.5, color=TXT2, va='top')
 fig.tight_layout(h_pad=2.0); fig.savefig('docs/finders.jpg', dpi=110, pil_kwargs={'quality': 90}); plt.close(fig)
 
 # ---------- sky ----------
@@ -163,3 +162,32 @@ for i, (t, s_, c) in enumerate(row2):
     if i: arrow(x - g2 + 0.04, x - 0.04, 0.92)
 fig.savefig('docs/method.png', dpi=150, bbox_inches='tight'); plt.close(fig)
 print('docs done', steps)
+
+# ---------- every region, clean crop: number + name only ----------
+SHORT = {'ngc3324': 'NGC 3324', 'gum31_west_rim': 'Cosmic Cliffs edge', 'g286_21': 'G286.21 protocluster', 'g286_234': 'G286.234 HII region',
+         'g286_124': 'Fan nebula', 'clump4700': 'ATLASGAL 4700', 'jet_knot': 'Knotty jet', 'dust_lane': 'Dark dust braid', 'ngc3293': 'NGC 3293',
+         'st21': 'St 21', 'smgps_galaxy': 'Background spiral', 'edgeon_cand': 'Edge-on galaxy?', 'cometary': 'Cometary nebula',
+         'globule': 'Evaporating globule?', 'dc5': 'DC 5', 'gaia_asoi_05556': 'Gaia-ASOI-05556'}
+os.makedirs('docs/regions', exist_ok=True)
+for n, r in enumerate(REG, 1):
+    half = int(max(r['size_arcsec'], 40) / 0.11 / 2); cx, cy = int(r['col']), int(r['row'])
+    im = Image.fromarray(np.asarray(full[max(cy - half, 0):cy + half, max(cx - half, 0):cx + half])); im.thumbnail((900, 900))
+    fig, a = plt.subplots(figsize=(5, 5.35)); a.imshow(np.asarray(im)); a.set_axis_off()
+    if r['key'] == 'gaia_asoi_05556':
+        a.add_patch(Circle((im.size[0] / 2, im.size[1] / 2), im.size[0] * 0.05, fill=False, ec='#ffd400', lw=2))
+    a.set_title(f"{n}. {SHORT[r['key']]}", fontsize=13, loc='left', color=TXT, fontweight='bold')
+    fig.tight_layout(); fig.savefig(f"docs/regions/{n:02d}_{r['key']}.jpg", dpi=100, pil_kwargs={'quality': 88}); plt.close(fig)
+
+# ---------- one finder per ranked candidate: rank + id only ----------
+os.makedirs('docs/finders', exist_ok=True)
+for r in R.itertuples():
+    f = f'cats/finders/{r.source_id}.fits'
+    if not os.path.exists(f): continue
+    d = fits.getdata(f).astype(float); lo, hi = np.nanpercentile(d, [5, 99.7])
+    fig, a = plt.subplots(figsize=(3, 3.25)); a.set_xticks([]); a.set_yticks([])
+    for sp in a.spines.values(): sp.set_visible(False)
+    a.imshow(np.clip((d - lo) / (hi - lo), 0, 1) ** 0.6, cmap='gray_r', origin='lower')
+    a.add_patch(Circle((d.shape[1] / 2, d.shape[0] / 2), 20, fill=False, ec='#e0115f', lw=1.8))
+    a.set_title(f"#{r.rank}  {r.gaia_candidate_id.split(';')[0].replace('Gaia-ASOI-', 'ASOI ')}", fontsize=11, loc='left', color=TXT)
+    fig.tight_layout(); fig.savefig(f"docs/finders/{r.rank:03d}_{r.gaia_candidate_id.split(';')[0]}.jpg", dpi=90, pil_kwargs={'quality': 85}); plt.close(fig)
+print('regions + finders done')
